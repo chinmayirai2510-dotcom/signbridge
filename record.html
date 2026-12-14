@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SignBridge — Collect Sign Samples</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="sign.css">
+</head>
+<body>
+  <div class="app-shell">
+    <main class="screen">
+      <header class="top-bar">
+        <a href="sign.html" class="back-btn" style="text-decoration:none;">
+          <span aria-hidden="true">&#8592;</span>
+          <span>Sign Mode</span>
+        </a>
+        <h1 class="screen-heading">Collect Sign Samples</h1>
+      </header>
+
+      <!-- 1. Metadata: Word, Source, Signer -->
+      <section class="panel-card" aria-labelledby="meta-heading">
+        <h2 id="meta-heading" class="panel-title">1. Choose Word, Source &amp; Signer</h2>
+        <div class="field-grid">
+          <label class="field-label">
+            <span>Word / Sign</span>
+            <select id="word-select" class="field-control">
+              <option value="hello">hello</option>
+              <option value="how are you">how are you</option>
+              <option value="alright">alright</option>
+              <option value="good morning">good morning</option>
+              <option value="good afternoon">good afternoon</option>
+              <option value="no sign">no sign</option>
+            </select>
+          </label>
+
+          <label class="field-label">
+            <span>Source</span>
+            <select id="source-select" class="field-control">
+              <option value="dataset">Dataset</option>
+              <option value="my recording">My recording</option>
+            </select>
+          </label>
+
+          <label class="field-label" style="grid-column: 1 / -1;">
+            <span>Signer name (required to prevent train/test leakage)</span>
+            <input
+              id="signer-input"
+              type="text"
+              class="field-control"
+              placeholder="e.g. INCLUDE-signer-1 or Ananya"
+              autocomplete="off"
+            >
+          </label>
+        </div>
+      </section>
+
+      <!-- 2. Batch Folder / Video Upload -->
+      <section class="panel-card" aria-labelledby="upload-heading">
+        <h2 id="upload-heading" class="panel-title">2. Upload Videos (30 Frames Each)</h2>
+        <p style="margin:0;color:var(--text-muted);">
+          Upload all videos from a word's folder at once. Each video's full length is sampled to 30 frames with MediaPipe Pose + Hands.
+        </p>
+        <div class="btn-row">
+          <label class="file-btn">
+            <span>Choose Folder</span>
+            <input id="folder-input" type="file" webkitdirectory multiple accept="video/*,.mov,.mp4,.webm" hidden>
+          </label>
+          <label class="file-btn">
+            <span>Choose Video Files</span>
+            <input id="files-input" type="file" multiple accept="video/*,.mov,.mp4,.webm" hidden>
+          </label>
+        </div>
+      </section>
+
+      <!-- 3. Webcam Recording -->
+      <section class="panel-card" aria-labelledby="webcam-heading">
+        <h2 id="webcam-heading" class="panel-title">3. Or Record from Webcam</h2>
+        <div class="webcam-stage">
+          <video id="webcam-video" playsinline muted hidden></video>
+          <video id="preview-video" playsinline controls hidden></video>
+          <div id="countdown-overlay" class="countdown-overlay" hidden>3</div>
+          <p id="webcam-idle-msg" style="padding:16px;text-align:center;margin:0;">
+            Click "Start Camera" to record a 2.5s clip after a 3-second countdown.
+          </p>
+        </div>
+
+        <div class="btn-row">
+          <button id="start-cam-btn" type="button" class="btn-secondary">Start Camera</button>
+          <button id="record-btn" type="button" class="btn-primary" disabled>Record (3s countdown)</button>
+          <button id="retake-btn" type="button" class="btn-secondary" hidden>Retake</button>
+          <button id="save-clip-btn" type="button" class="btn-primary" hidden>Use Recording</button>
+          <button id="delete-clip-btn" type="button" class="btn-danger" hidden>Delete</button>
+        </div>
+      </section>
+
+      <!-- Status -->
+      <div id="record-status" class="status-banner" role="status" aria-live="polite">
+        Ready. Choose a word, source, and signer name, then upload videos or record a clip.
+      </div>
+
+      <!-- 4. Collected Samples + Load / Export JSON -->
+      <section class="panel-card" aria-labelledby="samples-heading">
+        <h2 id="samples-heading" class="panel-title">
+          4. Collected Samples (<span id="sample-count">0</span>)
+        </h2>
+
+        <div class="btn-row">
+          <label class="file-btn">
+            <span>Load Saved JSON</span>
+            <input id="load-json-input" type="file" accept=".json,application/json" hidden>
+          </label>
+          <button id="export-json-btn" type="button" class="btn-primary" disabled>Export JSON</button>
+        </div>
+
+        <div class="samples-table-wrap">
+          <table class="samples-table">
+            <thead>
+              <tr>
+                <th>Use</th>
+                <th>Word</th>
+                <th>File / Clip</th>
+                <th>Source</th>
+                <th>Signer</th>
+                <th>Hands</th>
+                <th>Shoulders</th>
+                <th>Flag</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="samples-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="record.js"></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SignBridge — Everyday Conversation Helper</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- SCREEN 1: HOME -->
+    <main id="home-screen" class="screen" aria-labelledby="app-title">
+      <header class="home-header">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0"/>
+            <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/>
+            <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/>
+            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+          </svg>
+        </div>
+        <h1 id="app-title" class="app-title">SignBridge</h1>
+        <p class="app-subtitle">Simple everyday conversations between Deaf and hearing people.</p>
+      </header>
+
+      <nav class="home-actions" aria-label="Choose conversation mode">
+        <button id="go-speak-btn" type="button" class="mode-btn mode-btn-primary">
+          <span class="mode-icon" aria-hidden="true">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" x2="12" y1="19" y2="22"/>
+            </svg>
+          </span>
+          <span class="mode-text">
+            <span class="mode-title">Speak</span>
+            <span class="mode-desc">Speech or text to sign</span>
+          </span>
+        </button>
+
+        <button id="go-sign-btn" type="button" class="mode-btn mode-btn-secondary">
+          <span class="mode-icon" aria-hidden="true">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/>
+              <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/>
+              <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/>
+              <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+            </svg>
+          </span>
+          <span class="mode-text">
+            <span class="mode-title">Sign</span>
+            <span class="mode-desc">Sign to speech</span>
+          </span>
+        </button>
+      </nav>
+    </main>
+
+    <!-- SIGN MODE: COMING SOON -->
+    <section id="sign-screen" class="screen" aria-labelledby="sign-title" hidden>
+      <div class="top-bar">
+        <button id="sign-back-btn" type="button" class="back-btn">
+          <span aria-hidden="true">&#8592;</span>
+          <span>Back</span>
+        </button>
+      </div>
+
+      <div class="coming-soon-card">
+        <div class="coming-soon-icon" aria-hidden="true">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <h2 id="sign-title" class="coming-soon-title">Coming soon</h2>
+        <p class="coming-soon-text">
+          Sign-to-speech is not ready yet. Use <strong>Speak</strong> mode to show sign videos from speech, typing, or phrase cards.
+        </p>
+        <button id="sign-back-cta" type="button" class="primary-btn">Go back to Home</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: SPEAK MODE -->
+    <section id="speak-screen" class="screen" aria-labelledby="speak-heading" hidden>
+      <header class="top-bar">
+        <button id="speak-back-btn" type="button" class="back-btn">
+          <span aria-hidden="true">&#8592;</span>
+          <span>Back</span>
+        </button>
+        <h2 id="speak-heading" class="screen-heading">Speak to Sign</h2>
+      </header>
+
+      <!-- Video & Caption Area -->
+      <section class="video-section" aria-label="Sign video player">
+        <div id="missing-words-banner" class="missing-words-banner" role="status" aria-live="polite" hidden></div>
+
+        <div class="video-stage" id="video-stage">
+          <video
+            id="sign-video"
+            playsinline
+            preload="metadata"
+            aria-label="Sign language video"
+            hidden
+          ></video>
+          <div id="video-placeholder" class="video-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="23 7 16 12 23 17 23 7"/>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+            </svg>
+            <p id="video-placeholder-text" class="video-placeholder-text">
+              Tap the microphone, type a phrase, or choose a card below.
+            </p>
+          </div>
+        </div>
+
+        <p id="grammar-note" class="grammar-note" hidden>
+          Sign-by-sign, not full ISL grammar
+        </p>
+
+        <p id="video-caption" class="video-caption" aria-live="polite">
+          Ready to show a sign
+        </p>
+
+        <div id="sequence-bar" class="sequence-bar" aria-label="Sign sequence" hidden></div>
+
+        <div class="video-controls" aria-label="Video playback controls">
+          <button id="replay-btn" type="button" class="control-btn" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"/>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+            </svg>
+            <span>Replay</span>
+          </button>
+
+          <button id="slow-btn" type="button" class="control-btn" aria-pressed="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span id="slow-btn-label">Play slowly: Off</span>
+          </button>
+        </div>
+
+        <!-- Close suggestions when phrase is not available -->
+        <div id="suggestions-box" class="suggestions-box" hidden>
+          <p class="suggestions-title">Did you mean one of these?</p>
+          <div id="suggestions-list" class="suggestions-list"></div>
+        </div>
+      </section>
+
+      <!-- Speech & Text Input -->
+      <section class="input-section" aria-label="Speech and text input">
+        <button id="mic-btn" type="button" class="mic-btn" aria-pressed="false">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" x2="12" y1="19" y2="22"/>
+          </svg>
+          <span id="mic-btn-label">Tap to Speak (en-IN)</span>
+        </button>
+
+        <div id="speech-status" class="speech-status" role="status" aria-live="polite">
+          Tap the microphone to speak, or type below.
+        </div>
+
+        <form id="text-form" class="text-form" novalidate>
+          <label for="phrase-input" class="sr-only">Type a phrase</label>
+          <input
+            id="phrase-input"
+            type="text"
+            class="phrase-input"
+            placeholder="Type a phrase, e.g. Hello"
+            autocomplete="off"
+          >
+          <button id="show-sign-btn" type="submit" class="show-sign-btn">Show sign</button>
+        </form>
+      </section>
+
+      <!-- Phrase Cards in 3 Tabs -->
+      <section class="phrases-section" aria-label="Quick phrase cards">
+        <div class="tabs-bar" role="tablist" aria-label="Phrase categories">
+          <button
+            type="button"
+            role="tab"
+            id="tab-greetings"
+            class="tab-btn"
+            aria-selected="true"
+            aria-controls="phrase-panel"
+            data-category="Greetings"
+          >
+            Greetings
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-needs"
+            class="tab-btn"
+            aria-selected="false"
+            aria-controls="phrase-panel"
+            data-category="Needs"
+            tabindex="-1"
+          >
+            Needs
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-everyday"
+            class="tab-btn"
+            aria-selected="false"
+            aria-controls="phrase-panel"
+            data-category="Everyday"
+            tabindex="-1"
+          >
+            Everyday
+          </button>
+        </div>
+
+        <div
+          id="phrase-panel"
+          role="tabpanel"
+          aria-labelledby="tab-greetings"
+          class="phrase-grid"
+        ></div>
+      </section>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

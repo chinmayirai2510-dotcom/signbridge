@@ -1,0 +1,148 @@
+{
+  "format": "layers-model",
+  "generatedBy": "SignBridge train_model.py",
+  "convertedBy": null,
+  "modelTopology": {
+    "class_name": "Sequential",
+    "config": {
+      "name": "signbridge_conv1d",
+      "layers": [
+        {
+          "class_name": "InputLayer",
+          "config": {
+            "batch_input_shape": [
+              null,
+              30,
+              162
+            ],
+            "dtype": "float32",
+            "sparse": false,
+            "name": "input_1"
+          }
+        },
+        {
+          "class_name": "Conv1D",
+          "config": {
+            "name": "conv1d",
+            "trainable": true,
+            "dtype": "float32",
+            "filters": 32,
+            "kernel_size": [
+              5
+            ],
+            "strides": [
+              1
+            ],
+            "padding": "same",
+            "data_format": "channels_last",
+            "dilation_rate": [
+              1
+            ],
+            "activation": "relu",
+            "use_bias": true
+          }
+        },
+        {
+          "class_name": "GlobalAveragePooling1D",
+          "config": {
+            "name": "global_average_pooling1d",
+            "trainable": true,
+            "dtype": "float32",
+            "data_format": "channels_last"
+          }
+        },
+        {
+          "class_name": "Dense",
+          "config": {
+            "name": "dense",
+            "trainable": true,
+            "dtype": "float32",
+            "units": 32,
+            "activation": "relu",
+            "use_bias": true
+          }
+        },
+        {
+          "class_name": "Dense",
+          "config": {
+            "name": "dense_1",
+            "trainable": true,
+            "dtype": "float32",
+            "units": 6,
+            "activation": "softmax",
+            "use_bias": true
+          }
+        }
+      ]
+    },
+    "keras_version": "2.15.0",
+    "backend": "tensorflow"
+  },
+  "weightsManifest": [
+    {
+      "paths": [
+        "sign_model.weights.bin"
+      ],
+      "weights": [
+        {
+          "name": "conv1d/kernel",
+          "shape": [
+            5,
+            162,
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "conv1d/bias",
+          "shape": [
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "dense/kernel",
+          "shape": [
+            32,
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "dense/bias",
+          "shape": [
+            32
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "dense_1/kernel",
+          "shape": [
+            32,
+            6
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "dense_1/bias",
+          "shape": [
+            6
+          ],
+          "dtype": "float32"
+        }
+      ]
+    }
+  ],
+  "signbridgeMetadata": {
+    "words": [
+      "hello",
+      "how are you",
+      "alright",
+      "good morning",
+      "good afternoon",
+      "no sign"
+    ],
+    "targetFrames": 30,
+    "numFeatures": 162
+  }
+}
