@@ -69,13 +69,15 @@ Read `docs/ACCURACY.md` before quoting any accuracy claim for this app.
   doctor → “No sign: doctor”; (earlier) “How are you?” → No-sign:how + YOU, since reinstated
   from frame-check (below); (earlier) “good morning” → GOOD +
   No-sign:morning; “Where are you going?” → chips you→go→where (sentence-final WH).
-- Dictionary: 40 signs, **0 verified / 40 needs-review** (UI labels these). Accuracy audit
+- Dictionary: 101 signs, **0 verified / 101 needs-review** (UI labels these). Accuracy audit
   (`docs/avatar_accuracy_audit.md`) fixes applied by main agent: palm toward-body uses corrected
   `inward`→`back`, fingertip-direction fixes (temple/chin/self-point/home-roof), reach rescues
   (no target >90% of arm reach), closed 8-point loops, `repeat:1` purged, help restacked,
   wh-brow convention = furrowed, `where are you going` reordered sentence-final-WH.
-  Quarantined (removed → “No sign: …” until cited CISLR clips are checked): toilet, doctor,
-  standalone name, derived “going”.
+  Quarantined (removed → “No sign: …” until cited CISLR clips are checked): derived “going”
+  only (`six` was never added — handshape unreadable at 300×300). Doctor/toilet/name/my were
+  all reinstated after frame-checks (see expansion bullet above + 2026-12-15 my/name note in
+  `data/signDictionary.js`).
   “How are you” was reinstated 2026-12-14 after main-agent frame-check against
   `training_data\49. How are you\MVI_0033.MOV` (cross-checked `MVI_0034.MOV`), and
   “good morning” the same day from `training_data\51. Good Morning\MVI_0042.MOV`

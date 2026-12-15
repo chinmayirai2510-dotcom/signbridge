@@ -82,6 +82,8 @@ const REST = () =>
 // Wh-question brow convention adopted: furrowed (research §3 proposals; ISL-specific
 // brow forms remain unverified either way — see audit §S8).
 // 2026-12-15 vocabulary expansion: 59 signs added per docs/vocab_expansion_research.md (six excluded as unresolved).
+// 2026-12-15 (later): 'my' + standalone 'name' (point-down-at-chest) frame-checked vs CISLR
+// EI3Z7yP6_JQ / 3I1fwIgGXv8 / VfQpOfUkVg8 and added; 'my name is' phrase -> [my, name].
 
 export const SIGNS = {
   // ---- Lexicalised phrases (15 v1 phrase cards) ----
@@ -155,7 +157,7 @@ export const SIGNS = {
     gloss: "what is your name",
     confidence: "needs-review",
     source: SRC_CISLR + " — clip 04qLwQo-2MM.mp4; " + SRC_WIKI_WH + ". Composite WHAT+YOUR+NAME reconstruction, not verified as a single lexicalised ISL form",
-    note: "Composite (audit §5E/§5H): (1) YOU: index point toward addressee; (2) NAME: two-finger taps aligned over a left flat base hand; (3) WHAT: flat palm-up shrug, sentence-FINAL per IPSL question-word placement (research §3 #5). Non-manual: furrowed brows on WHAT (adopted wh convention, audit §S8), head tilt, mouth open/o. NOTE the standalone 'name' gloss was quarantined (research-X) — this NAME segment is the same unverified tap form, aligned to its base hand; clip check still required.",
+    note: "Composite (audit §5E/§5H): (1) YOU: index point toward addressee; (2) NAME: two-finger taps aligned over a left flat base hand; (3) WHAT: flat palm-up shrug, sentence-FINAL per IPSL question-word placement (research §3 #5). Non-manual: furrowed brows on WHAT (adopted wh convention, audit §S8), head tilt, mouth open/o. NOTE standalone 'name' (added 2026-12-15, point-down-at-chest form from its own clip) differs from this segment's tap-on-palm form, which matches the 'my name is' clip component; both documented, clip check for the tap segment still required.",
     keyframes: [
       REST(),
       K(360, H([-0.02, 0.06, 0.42], "down", "point"), { brow: "furrowed", mouth: "open" }),
@@ -277,6 +279,32 @@ export const SIGNS = {
       REST(),
       K(380, H([-0.06, -0.06, 0.32], "inward", "point", { fingerDirection: [0, 0, -1] })),
       K(240, H([-0.06, -0.06, 0.29], "inward", "point", { fingerDirection: [0, 0, -1] }), { repeat: 2 }),
+      REST(),
+    ],
+  },
+  my: {
+    label: "My",
+    gloss: "my",
+    confidence: "needs-review",
+    source: "Frame-checked by main agent 2026-12-15 vs CISLR clips EI3Z7yP6_JQ.mp4 (standalone 'my': right fist/thumb pressed to chest centre, held) and VfQpOfUkVg8.mp4 ('my name is' first component, same fist-to-chest hold; full-res zoom). Two signers agree.",
+    note: "Handshape: fist (thumb over fingers against chest). Location: centre chest. Movement: rise to chest and HOLD pressing lightly, then rest. Orientation: palm back (back of hand to viewer, knuckles toward chest). Non-manual: neutral. Distinct from 'i'/'me' index point-to-chest: MY is the fist/thumb press.",
+    keyframes: [
+      REST(),
+      K(420, H([-0.03, -0.02, 0.2], "back", "fist")),
+      K(600, H([-0.03, -0.02, 0.2], "back", "fist")),
+      REST(),
+    ],
+  },
+  name: {
+    label: "Name",
+    gloss: "name",
+    confidence: "needs-review",
+    source: "Frame-checked by main agent 2026-12-15 vs CISLR clip 3I1fwIgGXv8.mp4 (standalone 'name': right index pointing DOWN-inward at the chest/name-tag area, held; full-res zoom). NOTE: inside 'my name is' (VfQpOfUkVg8) the NAME component is instead tapped on the left palm — both forms documented; this entry encodes the standalone clip form. Reinstated 2026-12-15 (was quarantined research-X before any clip check).",
+    note: "Handshape: point (index extended diagonal down toward centre chest, other fingers curled). Location: right chest/name-tag area. Movement: raise and HOLD the down-point, then rest. Orientation: palm back with fingerDirection [0.6,-0.8,0] (index aims down-inward at chest; ⊥ to palm ✓). Non-manual: neutral.",
+    keyframes: [
+      REST(),
+      K(420, H([-0.16, 0.06, 0.24], "back", "point", { fingerDirection: [0.6, -0.8, 0] })),
+      K(650, H([-0.16, 0.06, 0.24], "back", "point", { fingerDirection: [0.6, -0.8, 0] })),
       REST(),
     ],
   },
@@ -1931,6 +1959,7 @@ export const PHRASE_SEQUENCES = {
   "what time is it": ["what time"],
   "come here": ["come", "here"],
   "i don't understand": ["i", "not", "understand"],
+  "my name is": ["my", "name"],
 };
 
 // Computed from SIGNS at load time so the counts can never drift from the
@@ -1942,5 +1971,5 @@ export const DICTIONARY_META = {
   verifiedCount: Object.values(SIGNS).filter((s) => s.confidence === "verified").length,
   needsReviewCount: Object.values(SIGNS).filter((s) => s.confidence === "needs-review").length,
   notes:
-    "0 of the signs are verified: gloss existence was checked against CISLR (HF dataset card + local reference index) and the INCLUDE label map, and IPSL grammar facts (head place for understand; question words typically final) against the Wikipedia IPSL summary, but no sign's exact handshape/movement/orientation was verified against a published phonological description or frame-checked video. All keyframes are best-effort reconstructions flagged needs-review; 'who', 'need' and 'water' carry the highest uncertainty. Quarantined during main-agent audit integration (docs/avatar_accuracy_audit.md §S7): standalone 'name' and derived 'going' were REMOVED until their cited clips are checked — those words now honestly show 'No sign: …'. ('doctor' and 'toilet' reinstated 2026-12-15 with frame-checked CISLR forms per docs/vocab_expansion_research.md, superseding the removed guesses; 'how are you', 'good morning' and 'good afternoon' reinstated after frame-checks vs MVI_0033 / MVI_0042 / MVI_0046, all 2026-12-14.) Human review against the cited clips (filenames in each source field) is required before upgrading any entry to verified.",
+    "0 of the signs are verified: gloss existence was checked against CISLR (HF dataset card + local reference index) and the INCLUDE label map, and IPSL grammar facts (head place for understand; question words typically final) against the Wikipedia IPSL summary, but no sign's exact handshape/movement/orientation was verified against a published phonological description or frame-checked video. All keyframes are best-effort reconstructions flagged needs-review; 'who', 'need' and 'water' carry the highest uncertainty. Quarantined during main-agent audit integration (docs/avatar_accuracy_audit.md §S7): derived 'going' was REMOVED until its cited clip is checked — that word now honestly shows 'No sign: …'. ('doctor' and 'toilet' reinstated 2026-12-15 with frame-checked CISLR forms per docs/vocab_expansion_research.md, superseding the removed guesses; 'how are you', 'good morning' and 'good afternoon' reinstated after frame-checks vs MVI_0033 / MVI_0042 / MVI_0046, all 2026-12-14; 'my'/'name' added 2026-12-15 from CISLR EI3Z7yP6_JQ / 3I1fwIgGXv8 / VfQpOfUkVg8 frame-checks.) Human review against the cited clips (filenames in each source field) is required before upgrading any entry to verified.",
 };
