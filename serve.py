@@ -7,14 +7,11 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 HOST = "127.0.0.1"
-PORT = 8126
+PORT = 8127
 
-WEB_ROOT = Path(r"D:\signbridge_project\signbridge").resolve()
-H264_VIDEOS_ROOT = Path(r"D:\signbridge_project\CISLR_dataset\cislr_h264").resolve()
-VIDEOS_ROOT = Path(r"D:\signbridge_project\CISLR_dataset\CISLR_v1.5-a_videos").resolve()
+WEB_ROOT = Path(r"D:\signbridge_project\signbridge_v2_avatar").resolve()
 
-ALLOWED_WEB_EXTS = {".html", ".css", ".js", ".json", ".bin", ".mp4", ".txt", ".svg", ".png", ".ico"}
-ALLOWED_VIDEO_EXTS = {".mp4"}
+ALLOWED_WEB_EXTS = {".html", ".css", ".js", ".json", ".txt", ".svg", ".png", ".ico", ".md"}
 
 
 class SignBridgeHandler(BaseHTTPRequestHandler):
@@ -30,18 +27,7 @@ class SignBridgeHandler(BaseHTTPRequestHandler):
         if clean_path == "/":
             clean_path = "/index.html"
 
-        if clean_path.startswith("/cislr_videos/"):
-            rel = clean_path[len("/cislr_videos/"):].lstrip("/")
-            if not rel:
-                return None
-            for root in (H264_VIDEOS_ROOT, VIDEOS_ROOT):
-                target = (root / rel).resolve()
-                if not target.is_relative_to(root):
-                    continue
-                if target.suffix.lower() in ALLOWED_VIDEO_EXTS and target.is_file():
-                    return target
-            return None
-
+        # v2 is video-free: no dataset/video routes are served at all.
         rel = clean_path.lstrip("/")
         if not rel:
             return None

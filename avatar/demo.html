@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignBridge v2 — Avatar Demo</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: linear-gradient(160deg, #fdf6ec 0%, #f3e9d7 55%, #e7dcc8 100%);
+    color: #2b2620;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px 14px 28px;
+  }
+  h1 { font-size: 1.25rem; margin: 4px 0 2px; }
+  p.hint { margin: 0 0 12px; font-size: 0.88rem; color: #6b5f4f; text-align: center; }
+  #avatar {
+    width: min(760px, 94vw);
+    height: min(560px, 62vh);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(90, 70, 40, 0.22);
+    background: #f3ede0; /* matches the avatar studio backdrop colour */
+  }
+  #status {
+    margin: 12px 0 4px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    min-height: 1.3em;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 10px;
+    max-width: 760px;
+  }
+  button {
+    font: inherit;
+    font-size: 0.88rem;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid #b8a684;
+    background: #fffdf8;
+    color: #2b2620;
+    cursor: pointer;
+  }
+  button:hover { background: #f6ecd9; }
+  button.primary { background: #1f7a8c; border-color: #1f7a8c; color: #fff; }
+  button.primary:hover { background: #196475; }
+  .label {
+    width: 100%;
+    text-align: center;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #8a7a5f;
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+  <h1>SignBridge v2 — avatar demo</h1>
+  <p class="hint">Three hard-coded test signs (demo fixtures only, not the dictionary) auto-play in sequence.</p>
+
+  <div id="avatar"></div>
+  <div id="status">Loading avatar…</div>
+
+  <div class="row">
+    <button id="btn-replay" class="primary" type="button">▶ Replay sequence</button>
+    <button id="btn-stop" type="button">■ Stop</button>
+    <button data-sign="hello" type="button">Wave hello</button>
+    <button data-sign="chestTap" type="button">Chest tap</button>
+    <button data-sign="pointForward" type="button">Point forward</button>
+  </div>
+
+  <div class="row">
+    <div class="label">Camera</div>
+    <button data-camera="front" type="button">Front</button>
+    <button data-camera="front-left" type="button">Front-left</button>
+    <button data-camera="front-right" type="button">Front-right</button>
+  </div>
+
+  <div class="row" id="handshapes">
+    <div class="label">Handshapes (right hand, palm forward)</div>
+  </div>
+
+<script type="module">
+import { createAvatar } from "./avatar.js";
+
+// --- Demo fixtures only (inline test signs; NOT the real dictionary) -------
+// Targets are wrist positions in avatar space: origin between shoulders,
+// +Y up, +Z toward viewer, +X to the avatar's anatomical left.
+
+const hello = {
+  label: "Wave hello (demo)",
+  gloss: "hello-demo",
+  keyframes: [
+    {
+      ms: 500,
+      right: { target: [-0.17, 0.3, 0.24], palm: "forward", handshape: "flat" },
+      brow: "raised", mouth: "smile",
+      head: { pitch: 0, yaw: 0, tilt: 6 },
+    },
+    { ms: 240, right: { target: [-0.06, 0.35, 0.24], palm: "forward", handshape: "flat" }, brow: "raised", mouth: "smile" },
+    { ms: 240, right: { target: [-0.2, 0.35, 0.24], palm: "forward", handshape: "flat" }, brow: "raised", mouth: "smile" },
+    { ms: 240, right: { target: [-0.06, 0.35, 0.24], palm: "forward", handshape: "flat" }, brow: "raised", mouth: "smile" },
+    { ms: 240, right: { target: [-0.18, 0.34, 0.24], palm: "forward", handshape: "flat" }, brow: "raised", mouth: "smile" },
+    { ms: 500, right: null, brow: "neutral", mouth: "neutral", head: { pitch: 0, yaw: 0, tilt: 0 } },
+  ],
+};
+
+const chestTap = {
+  label: "Chest tap (demo)",
+  gloss: "chest-tap-demo",
+  keyframes: [
+    {
+      ms: 500,
+      right: { target: [-0.14, -0.05, 0.3], palm: "back", handshape: "flatThumbsUp" },
+      left: { target: [0.14, -0.05, 0.3], palm: "back", handshape: "flatThumbsUp" },
+      brow: "neutral", mouth: "neutral",
+    },
+    {
+      ms: 190,
+      repeat: 2,
+      right: { target: [-0.14, -0.05, 0.18], palm: "back", handshape: "flatThumbsUp" },
+      left: { target: [0.14, -0.05, 0.18], palm: "back", handshape: "flatThumbsUp" },
+      head: { pitch: 8, yaw: 0, tilt: 0 },
+      brow: "neutral", mouth: "neutral",
+    },
+    { ms: 500, right: null, left: null, head: { pitch: 0, yaw: 0, tilt: 0 } },
+  ],
+};
+
+const pointForward = {
+  label: "Point forward (demo)",
+  gloss: "point-forward-demo",
+  keyframes: [
+    {
+      ms: 500,
+      right: { target: [-0.09, 0.03, 0.27], palm: "down", handshape: "point" },
+      brow: "neutral", mouth: "open",
+    },
+    {
+      ms: 230,
+      right: { target: [-0.09, 0.03, 0.42], palm: "down", handshape: "point" },
+      brow: "neutral", mouth: "open",
+    },
+    {
+      ms: 220,
+      right: { target: [-0.09, 0.03, 0.34], palm: "down", handshape: "point" },
+      brow: "neutral", mouth: "open",
+    },
+    { ms: 500, right: null, mouth: "neutral" },
+  ],
+};
+
+const TEST_SIGNS = { hello, chestTap, pointForward };
+const SEQUENCE = [hello, chestTap, pointForward];
+
+// --- Avatar ------------------------------------------------------------------
+const container = document.getElementById("avatar");
+const statusEl = document.getElementById("status");
+const avatar = createAvatar(container, {
+  width: container.clientWidth || 760,
+  height: container.clientHeight || 560,
+});
+
+let playGeneration = 0;
+function setStatus(text) {
+  statusEl.textContent = text;
+}
+
+async function playSequence() {
+  const generation = ++playGeneration;
+  setStatus("Playing: wave hello → chest tap → point forward…");
+  await avatar.playSequence(SEQUENCE);
+  if (generation === playGeneration) setStatus("Done. Press “Replay sequence” to watch again.");
+}
+
+async function playOne(name) {
+  const generation = ++playGeneration;
+  setStatus(`Playing: ${name}…`);
+  await avatar.playSign(TEST_SIGNS[name]);
+  if (generation === playGeneration) setStatus("Done.");
+}
+
+document.getElementById("btn-replay").addEventListener("click", () => { playSequence(); });
+document.getElementById("btn-stop").addEventListener("click", () => {
+  playGeneration += 1; // the pending promise resolves, but should not overwrite the status
+  avatar.stop();
+  setStatus("Stopped — back at rest pose.");
+});
+document.querySelectorAll("[data-sign]").forEach((button) => {
+  button.addEventListener("click", () => { playOne(button.dataset.sign); });
+});
+document.querySelectorAll("[data-camera]").forEach((button) => {
+  button.addEventListener("click", () => { avatar.setCameraAngle(button.dataset.camera); });
+});
+
+// Handshape showcase: move the right hand to neutral signing space, hold, rest.
+const HANDSHAPE_NAMES = [
+  "flat", "openSpread", "fist", "point", "pinch", "hook", "cup",
+  "thumbsUp", "thumbsDown", "relaxed", "two", "three", "flatThumbsUp", "oShape", "fRing",
+];
+const handshapeRow = document.getElementById("handshapes");
+for (const name of HANDSHAPE_NAMES) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = name;
+  button.addEventListener("click", async () => {
+    const generation = ++playGeneration;
+    setStatus(`Handshape: ${name}…`);
+    await avatar.playSign({
+      label: `Handshape ${name} (demo)`,
+      gloss: `handshape-${name}-demo`,
+      keyframes: [
+        { ms: 450, right: { target: [-0.21, 0.0, 0.34], palm: "forward", handshape: name }, mouth: "neutral" },
+        { ms: 1000, right: { target: [-0.21, 0.0, 0.34], palm: "forward", handshape: name }, mouth: "neutral" },
+        { ms: 450, right: null, mouth: "neutral" },
+      ],
+    });
+    if (generation === playGeneration) setStatus(`Handshape: ${name} — done.`);
+  });
+  handshapeRow.appendChild(button);
+}
+
+// Auto-play the three test signs in sequence on load.
+playSequence();
+</script>
+</body>
+</html>
