@@ -28,7 +28,8 @@ const homeScreen = $("home-screen"), speakScreen = $("speak-screen");
 const goSpeakBtn = $("go-speak-btn");
 const speakBackBtn = $("speak-back-btn");
 const avatarContainer = $("avatar-container"), avatarPlaceholder = $("avatar-placeholder");
-const avatarCard = $("avatar-card"), avatarCardText = $("avatar-card-text");
+const avatarCard = $("avatar-card"), avatarCardText = $("avatar-card-text"), avatarCardSub = $("avatar-card-sub");
+const stageWord = $("stage-word"), stageWordText = $("stage-word-text");
 const missingBanner = $("missing-words-banner"), grammarNote = $("grammar-note");
 const caption = $("video-caption"), sequenceBar = $("sequence-bar");
 const replayBtn = $("replay-btn"), stopBtn = $("stop-btn"), slowBtn = $("slow-btn"), slowBtnLabel = $("slow-btn-label");
@@ -106,9 +107,18 @@ function renderChips(tokens, activeIndex = -1) {
   });
 }
 
-function showAvatarCard(text) {
+function showAvatarCard(text, sub = "") {
   avatarCardText.textContent = text;
+  avatarCardSub.textContent = sub;
+  avatarCardSub.hidden = !sub;
   avatarCard.hidden = false;
+}
+function showStageWord(word) {
+  stageWordText.textContent = word;
+  stageWord.hidden = false;
+}
+function hideStageWord() {
+  stageWord.hidden = true;
 }
 function hideAvatarCard() {
   avatarCard.hidden = true;
@@ -118,7 +128,9 @@ async function playOneToken(token) {
   hideAvatarCard();
   if (token.type === "missing") {
     ensureAvatar()?.setRestPose?.();
-    showAvatarCard(`No sign: ${token.text}`);
+    // No sign for this word: show just the word itself in the avatar box (one by one
+    // in sequence), instead of the avatar. Small subtext keeps it honest.
+    showAvatarCard(token.text, "No sign for this word yet — shown as text");
     await wait(2000);
     hideAvatarCard();
     return;
@@ -160,6 +172,11 @@ async function playTokens(tokens, rawText) {
   for (let i = 0; i < tokens.length; i++) {
     if (myPlay !== playId) return; // stopped / superseded
     const token = tokens[i];
+    if (token.type === "missing") {
+      hideStageWord(); // the big text card shows this word instead
+    } else {
+      showStageWord(token.gloss || token.text || tokenLabel(token));
+    }
     renderChips(tokens, i);
     const review = token.def?.confidence === "needs-review" ? " (sign needs review)" : "";
     caption.textContent = `${tokenLabel(token)} (${i + 1}/${tokens.length})${review}`;
@@ -167,6 +184,7 @@ async function playTokens(tokens, rawText) {
   }
   if (myPlay !== playId) return;
   renderChips(tokens, -1);
+  hideStageWord();
   hideAvatarCard();
   caption.textContent = rawText ? `Done: ${rawText}` : "Ready to show a sign";
   stopBtn.disabled = true;
@@ -225,6 +243,8 @@ function showScreen(target) {
   if (target !== "speak") {
     playId++;
     avatar?.stop?.();
+    hideStageWord();
+    hideAvatarCard();
     if (isListening && recognition) recognition.stop();
   }
   if (target === "speak") { ensureAvatar(); speakBackBtn.focus(); }
@@ -236,7 +256,7 @@ speakBackBtn.addEventListener("click", () => showScreen("home"));
 // ---------- Controls ----------
 replayBtn.addEventListener("click", () => { if (lastTokens) playTokens(lastTokens, lastRawText); });
 stopBtn.addEventListener("click", () => {
-  playId++; avatar?.stop?.(); hideAvatarCard();
+  playId++; avatar?.stop?.(); hideAvatarCard(); hideStageWord();
   caption.textContent = "Stopped"; stopBtn.disabled = true;
 });
 slowBtn.addEventListener("click", () => {
