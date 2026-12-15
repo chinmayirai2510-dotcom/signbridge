@@ -99,6 +99,34 @@ const HANDSHAPES = {
     curls: { thumb: 0.45, index: 0.72, middle: 0.0, ring: 0.0, pinky: 0.0 },
     spread: 0.85, thumbOut: -0.35, pinch: 1.0,
   },
+  // Vocabulary-expansion handshapes (2026-12-15, docs/vocab_expansion_research.md §3,
+  // exact values). Dictionary data uses camelCase names (yPhone, sevenArch);
+  // compactName() lowercases them to these keys.
+  yphone: {
+    // phone: thumb up (ear) + pinky extended (mouth), middle fingers curled.
+    curls: { thumb: 0, index: 1, middle: 1, ring: 1, pinky: 0 },
+    spread: 0.35, thumbOut: 0.9, pinch: 0,
+  },
+  four: {
+    // four: four fingers extended, thumb folded across palm front.
+    curls: { thumb: 1, index: 0, middle: 0, ring: 0, pinky: 0 },
+    spread: 0.55, thumbOut: 0.3, pinch: 0,
+  },
+  eight: {
+    // eight: outer two fingers up (palm-forward right hand), centre two curled, thumb out sideways.
+    curls: { thumb: 0, index: 1, middle: 1, ring: 0, pinky: 0 },
+    spread: 0.45, thumbOut: 1.0, pinch: 0,
+  },
+  nine: {
+    // nine: index extended, thumb hangs down (thumbOut -2.2 flips it below the palm plane).
+    curls: { thumb: 0, index: 0, middle: 0.9, ring: 1, pinky: 1 },
+    spread: 0.2, thumbOut: -2.2, pinch: 0,
+  },
+  sevenarch: {
+    // sevenArch: index hooked over the thumb forming an arch.
+    curls: { thumb: 0.3, index: 0.55, middle: 1, ring: 1, pinky: 1 },
+    spread: 0.1, thumbOut: -0.2, pinch: 0.55,
+  },
 };
 
 const HANDSHAPE_ALIASES = {
