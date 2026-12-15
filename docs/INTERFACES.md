@@ -46,7 +46,7 @@ Rest pose: both hands down at sides, palms inward, relaxed fingers.
 `flat` (fingers together extended), `openSpread`, `fist`, `point` (index extended),
 `pinch` (thumb+index touching, others curled), `hook`, `cup`, `thumbsUp`, `thumbsDown`,
 `relaxed` (rest), `two` (index+middle extended), `three`, `flatThumbsUp` (flat hand, thumb extended — common in ISL),
-`oShape` (fingers curled into ring), `fRing` (thumb–index ring with middle/ring/pinky extended — the “super/OK” F-hand, frame-checked in INCLUDE good-morning/how-are-you clips), plus any `letterX` names the fingerspelling agent defines.
+`oShape` (fingers curled into ring), `fRing` (thumb–index ring with middle/ring/pinky extended — the “super/OK” F-hand, frame-checked in INCLUDE good-morning/how-are-you clips), `yPhone` (thumb up at ear + pinky extended toward mouth, middle fingers curled — 2026-12-15 vocab expansion), `four` (four fingers extended, thumb folded across palm), `eight` (outer two fingers up, centre two curled, thumb out sideways), `nine` (index extended, thumb hanging down), `sevenArch` (index hooked over thumb forming an arch), plus any `letterX` names the fingerspelling agent defines.
 
 ## Sign definition format
 

@@ -42,6 +42,12 @@ Read `docs/ACCURACY.md` before quoting any accuracy claim for this app.
   thumb–index ring, three fingers extended), as did the `how are you` peak; both screenshot-verified
   in demo + main app; `thank you`
   forward finish flagged unverified; `hello` wave corroborated (salute variant noted).
+- Vocabulary expansion (2026-12-15, `docs/vocab_expansion_research.md` + `docs/stage3_verification.md`):
+  +59 signs (numbers except six, animals, school, home, societal incl. corrected doctor/toilet)
+  → 99 total. Stage-3 screenshot verification: 45 glosses checked vs CISLR clips, 19 fixed
+  (goat thumb-out, nine thumb-down confirmed, house nose-peak, school/cat eye-cover fixes,
+  doctor 3× waist rub, etc.). Known strict failure: `zero` ring reads as a curled bunch on this
+  rig (best-effort encoded, flagged); `six` excluded (handshape unreadable at 300×300).
 - Finger/gesture audit (`docs/finger_gesture_audit.md`, 2026-12-14): rig already interpolates
   per-finger curls/spread/pinch between keyframes, but no sign used `fingers:` overrides.
   A-list fixes applied: want/come grasp-beckon curl progressions, eat scoop→pinch-close,
