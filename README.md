@@ -48,6 +48,14 @@ Read `docs/ACCURACY.md` before quoting any accuracy claim for this app.
   (goat thumb-out, nine thumb-down confirmed, house nose-peak, school/cat eye-cover fixes,
   doctor 3× waist rub, etc.). Known strict failure: `zero` ring reads as a curled bunch on this
   rig (best-effort encoded, flagged); `six` excluded (handshape unreadable at 300×300).
+- Daily vocabulary expansion (2026-12-15, `docs/daily_vocab_research.md` +
+  `docs/daily_stage3_verification.md`): +114 signs (pronouns, time, 38 verbs, adjectives,
+  daily nouns, good night/welcome/excuse me) + 5 deliberate aliases (fruit, vegetable,
+  clothes, bicycle, say) + 20 daily-sentence sequences → **220 keys / 215 unique signs**.
+  Stage-3 verified all 114 at peak phases (262 stills), 42 signs fixed in data only
+  (palm-parallel rescues: year/call/smile/see/cook/rice…, thumb axes: play/bad/fast,
+  drink/water cup-at-mouth, temple peak meet). Known strict limitation: he/she/good-night
+  thumbsUp “thumb-up exit” phase cannot render thumb-up on this rig (phase-1 contrasts intact).
 - Finger/gesture audit (`docs/finger_gesture_audit.md`, 2026-12-14): rig already interpolates
   per-finger curls/spread/pinch between keyframes, but no sign used `fingers:` overrides.
   A-list fixes applied: want/come grasp-beckon curl progressions, eat scoop→pinch-close,
@@ -69,7 +77,7 @@ Read `docs/ACCURACY.md` before quoting any accuracy claim for this app.
   doctor → “No sign: doctor”; (earlier) “How are you?” → No-sign:how + YOU, since reinstated
   from frame-check (below); (earlier) “good morning” → GOOD +
   No-sign:morning; “Where are you going?” → chips you→go→where (sentence-final WH).
-- Dictionary: 101 signs, **0 verified / 101 needs-review** (UI labels these). Accuracy audit
+- Dictionary: 220 keys / 215 unique signs, **0 verified / all needs-review** (UI labels these). Accuracy audit
   (`docs/avatar_accuracy_audit.md`) fixes applied by main agent: palm toward-body uses corrected
   `inward`→`back`, fingertip-direction fixes (temple/chin/self-point/home-roof), reach rescues
   (no target >90% of arm reach), closed 8-point loops, `repeat:1` purged, help restacked,
