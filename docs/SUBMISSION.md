@@ -1,7 +1,7 @@
 # SignBridge — Hackathon Submission Pack
 
 ## Project Link
-- **Live prototype:** https://chinmayirai2510-dotcom.github.io/signbridge/ *(enable GitHub Pages on branch `v2-avatar`, root folder, then this URL serves the app)*
+- **Live prototype:** https://signbridge-drab.vercel.app/
 - **Source code:** https://github.com/chinmayirai2510-dotcom/signbridge/tree/v2-avatar
 
 ## Project Description
