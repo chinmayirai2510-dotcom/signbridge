@@ -11,7 +11,7 @@ PORT = 8127
 
 WEB_ROOT = Path(r"D:\signbridge_project\signbridge_v2_avatar").resolve()
 
-ALLOWED_WEB_EXTS = {".html", ".css", ".js", ".json", ".txt", ".svg", ".png", ".ico", ".md"}
+ALLOWED_WEB_EXTS = {".html", ".css", ".js", ".json", ".txt", ".svg", ".png", ".ico", ".md", ".mp4", ".bin"}
 
 
 class SignBridgeHandler(BaseHTTPRequestHandler):

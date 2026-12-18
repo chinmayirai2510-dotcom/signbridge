@@ -38,7 +38,27 @@
           </span>
         </button>
 
+        <button id="go-sign-btn" type="button" class="mode-btn mode-btn-secondary">
+          <span class="mode-icon" aria-hidden="true">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/>
+              <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/>
+              <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/>
+              <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+            </svg>
+          </span>
+          <span class="mode-text">
+            <span class="mode-title">Sign</span>
+            <span class="mode-desc">Sign to speech</span>
+          </span>
+        </button>
       </nav>
+
+      <p class="proto-note">
+        Prototype note: SignBridge is still a work in progress — some avatar signs and
+        recognitions may contain honest mistakes and may not always be accurate.
+        Please use it as a communication aid, not a replacement for a qualified ISL interpreter.
+      </p>
     </main>
 
     <!-- SCREEN 2: SPEAK MODE -->
@@ -125,7 +145,7 @@
         </button>
 
         <div id="speech-status" class="speech-status" role="status" aria-live="polite">
-          Tap the microphone to speak, or type below.
+          Tap the microphone to speak, or type below. (Allow the microphone once for http://127.0.0.1:8127 and it remembers — always use that exact address.)
         </div>
 
         <form id="text-form" class="text-form" novalidate>
