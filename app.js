@@ -25,7 +25,7 @@ const PHRASES = [
 
 const $ = (id) => document.getElementById(id);
 const homeScreen = $("home-screen"), speakScreen = $("speak-screen");
-const goSpeakBtn = $("go-speak-btn");
+const goSpeakBtn = $("go-speak-btn"), goSignBtn = $("go-sign-btn");
 const speakBackBtn = $("speak-back-btn");
 const avatarContainer = $("avatar-container"), avatarPlaceholder = $("avatar-placeholder");
 const avatarCard = $("avatar-card"), avatarCardText = $("avatar-card-text"), avatarCardSub = $("avatar-card-sub");
@@ -251,6 +251,7 @@ function showScreen(target) {
   else if (target === "home") goSpeakBtn.focus();
 }
 goSpeakBtn.addEventListener("click", () => showScreen("speak"));
+goSignBtn.addEventListener("click", () => { window.location.href = "sign.html"; });
 speakBackBtn.addEventListener("click", () => showScreen("home"));
 
 // ---------- Controls ----------
@@ -309,8 +310,17 @@ function initSpeechRecognition() {
     isListening = false; micBtn.setAttribute("aria-pressed", "false");
     micBtnLabel.textContent = "Tap to Speak (en-IN)";
   });
-  micBtn.addEventListener("click", () => {
+  micBtn.addEventListener("click", async () => {
     if (isListening) { recognition.stop(); return; }
+    // Check remembered mic permission first: if blocked, show the fix instead of
+    // re-prompting on every tap. Granted/prompt proceeds (prompt only first time).
+    try {
+      const perm = await navigator.permissions?.query({ name: "microphone" });
+      if (perm?.state === "denied") {
+        setStatus("Microphone is blocked for this site. Click the lock/microphone icon in the address bar → Site settings → Microphone → Allow (always via http://127.0.0.1:8127/ — permission remembers per exact address), then tap the microphone again. Typing and phrase cards still work.", true);
+        return;
+      }
+    } catch { /* permissions API unavailable — fall through to start() */ }
     try { recognition.start(); }
     catch { setStatus("Microphone could not start. You can type a phrase or tap a card below.", true); }
   });

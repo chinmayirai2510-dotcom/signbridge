@@ -129,6 +129,17 @@ button:disabled {
   color: var(--text-muted);
 }
 
+/* Small honest-limitations note (prototype disclaimer). */
+.proto-note {
+  margin: 28px auto 0;
+  max-width: 52ch;
+  text-align: center;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
 .home-actions {
   display: flex;
   flex-direction: column;
@@ -654,6 +665,35 @@ button:disabled {
   color: #374151;
 }
 
+/* Reference signer video (record page): imitate the loop above your camera. */
+.ref-wrap {
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.ref-label {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.ref-video {
+  width: 100%;
+  max-width: 560px;
+  max-height: 300px;
+  background: #000;
+  border: 3px solid var(--border);
+  border-radius: var(--radius);
+  object-fit: contain;
+}
+
+.hint-text {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin: 10px 0 0;
+}
+
 /* Current word shown inside the avatar box while it signs (one by one). */
 .stage-word {
   position: absolute;
@@ -681,7 +721,7 @@ button:disabled {
 
   .home-actions {
     display: grid;
-    grid-template-columns: minmax(0, 440px);
+    grid-template-columns: repeat(2, minmax(0, 440px));
     justify-content: center;
   }
 

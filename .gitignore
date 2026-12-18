@@ -1,3 +1,7 @@
 __pycache__/
 *.pyc
 *.log
+
+training_samples/
+test_clips/
+reference_clips/
